@@ -1,0 +1,23 @@
+{
+  // Ensure VS Code Java uses a JDK that contains StringConcatFactory (Java 9+). Detected: JDK 21.
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:\\Program Files\\Java\\jdk-21",
+      "default": true
+    },
+    {
+      "name": "JavaSE-11",
+      "path": "C:\\Program Files\\Java\\jdk-11",
+      "default": false
+    }
+  ],
+  // VS Code Java language server JDK
+  "java.jdt.ls.java.home": "C:\\Program Files\\Java\\jdk-21",
+
+  // Make Code Runner compile the whole project and run the packaged main with JDK 21
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "java": "cd \"${workspaceFolder}\"; Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force bin | Out-Null; $files = Get-ChildItem -Recurse src -Filter *.java | % { $_.FullName }; & \"C:\\Program Files\\Java\\jdk-21\\bin\\javac.exe\" -d bin @files; if ($LASTEXITCODE -eq 0) { & \"C:\\Program Files\\Java\\jdk-21\\bin\\java.exe\" -cp bin poet.Main }"
+  }
+}

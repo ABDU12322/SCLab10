@@ -1,0 +1,14 @@
+{
+  // Debug/run Java main class using VS Code Java extension
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch poet.Main",
+      "request": "launch",
+      "mainClass": "poet.Main",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole"
+    }
+  ]
+}

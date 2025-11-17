@@ -1,0 +1,53 @@
+{
+  // Build Java sources in src/ into bin/ using the system JDK
+  "$schema": "https://json.schemastore.org/tasks.json",
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "javac: build src -> bin",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force bin | Out-Null; $files = Get-ChildItem -Recurse src -Filter *.java | %% { $_.FullName }; & javac -d bin $files"
+      ],
+      "problemMatcher": ["$javac"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "javac: build src+test -> bin (with JUnit)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$lib = 'lib\\junit-4.13.2.jar;lib\\hamcrest-core-1.3.jar'; Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force bin | Out-Null; $files = Get-ChildItem -Recurse src,test -Filter *.java | % { $_.FullName }; & javac -Xlint:all -cp $lib -d bin @files"
+      ],
+      "problemMatcher": ["$javac"],
+      "group": { "kind": "build", "isDefault": false }
+    },
+    {
+      "label": "junit: run all tests",
+      "type": "shell",
+      "dependsOn": "javac: build src+test -> bin (with JUnit)",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$cp = 'bin;lib\\junit-4.13.2.jar;lib\\hamcrest-core-1.3.jar'; & java -cp $cp org.junit.runner.JUnitCore graph.GraphStaticTest graph.ConcreteEdgesGraphTest graph.ConcreteVerticesGraphTest poet.GraphPoetTest"
+      ]
+    },
+    {
+      "label": "java: run poet.Main",
+      "type": "shell",
+      "dependsOn": "javac: build src -> bin",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "& java -cp bin poet.Main"
+      ]
+    }
+  ]
+}
